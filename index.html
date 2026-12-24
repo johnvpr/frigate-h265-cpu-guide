@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPU per Frigate — 8× 4K H.265 10-bit + Coral USB</title>
+  <meta name="description" content="CPU consigliate per 8 flussi 4K H.265 10-bit in Frigate con Coral USB: TDP, iGPU, compatibilità e link eBay usato/refurbished.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #0f172a;
+      --line: #243044;
+      --ink: #e5e7eb;
+      --muted: #94a3b8;
+      --white: #ffffff;
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, .12);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, .12);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, .12);
+      --blue: #60a5fa;
+      --blue-bg: rgba(96, 165, 250, .12);
+      --violet: #c4b5fd;
+      --violet-bg: rgba(196, 181, 253, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1100px 500px at 15% -10%, rgba(37, 99, 235, .22), transparent 60%),
+        radial-gradient(900px 450px at 95% 0%, rgba(16, 185, 129, .12), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    a { color: var(--blue); }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 34px 20px 60px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; color: var(--muted); font-size: 13px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 700; letter-spacing: -.01em; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #2563eb, #10b981); display: grid; place-items: center; font-size: 15px; }
+    .topbar nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .topbar nav a { color: var(--muted); text-decoration: none; }
+    .topbar nav a:hover { color: var(--white); }
+    .hero { padding: 20px 0 28px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 999px; background: rgba(52, 211, 153, .1); border: 1px solid rgba(52, 211, 153, .25); color: #a7f3d0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+    h1 { margin: 14px 0 10px; font-size: clamp(30px, 5vw, 54px); line-height: 1.04; letter-spacing: -.045em; color: var(--white); max-width: 1000px; }
+    .lead { margin: 0; max-width: 900px; color: #cbd5e1; font-size: clamp(16px, 1.6vw, 19px); }
+    .callout { margin: 23px 0 0; padding: 15px 17px; border-radius: 14px; background: rgba(251, 191, 36, .08); border: 1px solid rgba(251, 191, 36, .22); color: #fde68a; max-width: 980px; }
+    .callout b { color: #fef3c7; }
+    .callout a { color: #fef3c7; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 26px 0 0; }
+    .stat { background: rgba(17, 24, 39, .8); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; }
+    .stat strong { display: block; color: var(--white); font-size: 24px; letter-spacing: -.03em; }
+    .stat span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    section { margin-top: 42px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 24px; line-height: 1.15; letter-spacing: -.025em; color: var(--white); }
+    .section-head p { margin: 0; color: var(--muted); font-size: 13px; max-width: 720px; }
+    .tablewrap { background: rgba(17, 24, 39, .86); border: 1px solid var(--line); border-radius: 16px; overflow: auto; box-shadow: 0 18px 50px rgba(0, 0, 0, .18); }
+    table { width: 100%; min-width: 1100px; border-collapse: separate; border-spacing: 0; }
+    th { position: sticky; top: 0; z-index: 2; background: #0f172a; color: #cbd5e1; text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; padding: 13px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td { padding: 15px 14px; border-bottom: 1px solid rgba(36, 48, 68, .8); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: rgba(59, 130, 246, .05); }
+    td.cpu { width: 255px; }
+    .cpu strong { display: block; color: var(--white); font-size: 15px; line-height: 1.25; }
+    .cpu small { display: block; color: var(--muted); margin-top: 3px; font-size: 12px; }
+    .tdp { width: 80px; color: var(--white); font-weight: 700; white-space: nowrap; }
+    .igpu { width: 125px; }
+    .igpu span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: var(--blue-bg); color: #bfdbfe; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .igpu.arc span { background: var(--violet-bg); color: var(--violet); }
+    .igpu.radeon span { background: rgba(248, 113, 113, .1); color: #fecaca; }
+    .verdict { width: 190px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .pill.good { background: var(--green-bg); color: var(--green); }
+    .pill.warn { background: var(--amber-bg); color: var(--amber); }
+    .pill.bad { background: var(--red-bg); color: var(--red); }
+    .pill.info { background: var(--blue-bg); color: var(--blue); }
+    .note { min-width: 270px; color: #cbd5e1; font-size: 13.5px; }
+    .links { min-width: 190px; }
+    .btnrow { display: flex; flex-wrap: wrap; gap: 7px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 700; text-decoration: none; border: 1px solid transparent; white-space: nowrap; transition: .15s ease; }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn.used { background: #1d4ed8; color: white; border-color: #2563eb; }
+    .btn.used:hover { background: #2563eb; }
+    .btn.refurb { background: rgba(52, 211, 153, .12); color: #a7f3d0; border-color: rgba(52, 211, 153, .28); }
+    .btn.refurb:hover { background: rgba(52, 211, 153, .2); }
+    .btn.alt { background: rgba(148, 163, 184, .1); color: #e2e8f0; border-color: rgba(148, 163, 184, .22); }
+    .btn.alt:hover { background: rgba(148, 163, 184, .18); }
+    .legend { display: flex; gap: 12px 20px; flex-wrap: wrap; margin: 12px 2px 0; color: var(--muted); font-size: 12px; }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot.green { background: var(--green); }
+    .dot.amber { background: var(--amber); }
+    .dot.red { background: var(--red); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .card { background: rgba(17, 24, 39, .82); border: 1px solid var(--line); border-radius: 15px; padding: 17px 18px; }
+    .card h3 { margin: 0 0 6px; color: var(--white); font-size: 15px; letter-spacing: -.01em; }
+    .card p { margin: 0; color: #cbd5e1; font-size: 13.5px; }
+    .card ul { margin: 8px 0 0; padding-left: 18px; color: #cbd5e1; font-size: 13.5px; }
+    .card li + li { margin-top: 5px; }
+    .avoid { background: rgba(127, 29, 29, .16); border-color: rgba(248, 113, 113, .24); }
+    .avoid h3 { color: #fecaca; }
+    .goodcard { background: rgba(6, 78, 59, .18); border-color: rgba(52, 211, 153, .24); }
+    .goodcard h3 { color: #a7f3d0; }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: #cbd5e1; }
+    @media (max-width: 850px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: 1fr; }
+      .topbar nav { display: none; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 22px 14px 44px; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .stat strong { font-size: 21px; }
+    }
+    @media print {
+      body { background: #fff; color: #111; }
+      .wrap { max-width: none; padding: 0; }
+      .topbar, .stats, .legend, footer nav { display: none; }
+      .hero { padding: 0 0 12px; }
+      h1, h2, .cpu strong, .tdp { color: #111; }
+      .lead, .note, .card p, .card ul { color: #333; }
+      .tablewrap, .card { box-shadow: none; border-color: #ccc; background: #fff; }
+      th { background: #eee; color: #111; position: static; }
+      .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">▶</span> Frigate · H.265 4K notes</div>
+      <nav>
+        <a href="#cpu">CPU</a>
+        <a href="#perche">Perché</a>
+        <a href="#evita">Da evitare</a>
+        <a href="#fonti">Fonti</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">8 flussi · 4K · H.265 10-bit · Coral USB</span>
+      <h1>CPU consigliate per 8× 4K H.265 10-bit + Coral</h1>
+      <p class="lead">Tabella comparativa di TDP, iGPU e compatibilità Frigate, con link diretti alla ricerca <strong>eBay usato</strong> e <strong>eBay refurbished</strong>.</p>
+      <div class="callout"><b>Nota:</b> la <b>Coral USB fa solo object detection</b>, non decodifica H.265. Per 8 flussi 4K H.265 10-bit serve soprattutto una iGPU con <b>UHD 770 o superiore</b> (o una GPU dedicata con NVDEC).</div>
+      <div class="stats">
+        <div class="stat"><strong>8×</strong><span>flussi 4K H.265 10-bit</span></div>
+        <div class="stat"><strong>UHD 770+</strong><span>iGPU minima consigliata</span></div>
+        <div class="stat"><strong>35 W</strong><span>TDP della miglior scelta low-power</span></div>
+        <div class="stat"><strong>14C/20T</strong><span>i5-13500T / i5-14500T</span></div>
+      </div>
+    </section>
+
+    <section id="cpu">
+      <div class="section-head">
+        <h2>CPU consigliate</h2>
+        <p>Ordine indicativo: prima le opzioni Intel con Quick Sync, poi AMD. I link eBay aprono ricerche filtrate su usato o refurbished, ordinate per prezzo + spedizione.</p>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>CPU</th>
+              <th>TDP</th>
+              <th>iGPU</th>
+              <th>8× 4K H.265 10-bit</th>
+              <th>Note</th>
+              <th>eBay</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cpu"><strong>Intel i5-13500T / i5-14500T</strong><small>Raptor Lake · 13ª/14ª gen</small></td>
+              <td class="tdp">35 W</td>
+              <td class="igpu"><span>UHD 770</span></td>
+              <td class="verdict"><span class="pill good">Sì, con margine</span></td>
+              <td class="note"><b>Miglior scelta low-power</b> per 8× 4K; 14C/20T.</td>
+              <td class="links">
+                <div class="btnrow">
+                  <a class="btn used" href="https://www.ebay.com/sch/i.html?_nkw=%28i5-13500T%2Ci5-14500T%29&amp;LH_ItemCondition=3000&amp;_sop=15" target="_blank" rel="noopener">Usato</a>
+                  <a class="btn refurb" href="https://www.ebay.com/sch/i.html?_nkw=%28i5-13500T%2Ci5-14500T%29&amp;LH_ItemCondition=2500&amp;_sop=15" target="_blank" rel="noopener">Refurb</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cpu"><strong>Intel i5-12500T / i5-12600T</strong><small>Alder Lake · 12ª gen</small></td>
+              <td class="tdp">35 W</td>
+              <td class="igpu"><span>UHD 770</span></td>
+              <td class="verdict"><span class="pill warn">Sì, ma più al limite</span></td>
+              <td class="note">6C/12T; okay se i 4K non sono tutti ad alto fps.</td>
+              <td class="links">
+                <div class="btnrow">
+                  <a class="btn used" href="https://www.ebay.com/sch/i.html?_nkw=%28i5-12500T%2Ci5-12600T%29&amp;LH_ItemCondition=3000&amp;_sop=15" target="_blank" rel="noopener">Usato</a>
+                  <a class="btn refurb" href="https://www.ebay.com/sch/i.html?_nkw=%28i5-12500T%2Ci5-12600T%29&amp;LH_ItemCondition=2500&amp;_sop=15" target="_blank" rel="noopener">Refurb</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cpu"><strong>Intel i5-13500 / i5-14500</strong><small>Raptor Lake · 13ª/14ª gen</small></td>
+              <td class="tdp">65 W</td>
+              <td class="igpu"><span>UHD 770</span></td>
+              <td class="verdict"><span class="pill good">Sì, molto buona</span></td>
+              <td class="note">Più margine della T; 14C/20T.</td>
+              <td class="links">
+                <div class="btnrow">
+                  <a class="btn used" href="https://www.ebay.com/sch/i.html?_nkw=%28i5-13500%2Ci5-14500%29&amp;LH_ItemCondition=3000&amp;_sop=15" target="_blank" rel="noopener">Usato</a>
+                  <a class="btn refurb" href="https://www.ebay.com/sch/i.html?_nkw=%28i5-13500%2Ci5-14500%29&amp;LH_ItemCondition=2500&amp;_sop=15" target="_blank" rel="noopener">Refurb</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cpu"><strong>Intel i7-13700 / i7-13700T</strong><small>Raptor Lake · 13ª gen</small></td>
+              <td class="tdp">65 / 35 W</td>
+              <td class="igpu"><span>UHD 770</span></td>
+              <td class="verdict"><span class="pill good">Sì, massimo margine</span></td>
+              <td class="note">16C/24T; overkill per 1080p, ideale per 8× 4K.</td>
+              <td class="links">
+                <div class="btnrow">
+                  <a class="btn used" href="https://www.ebay.com/sch/i.html?_nkw=%28i7-13700%2Ci7-13700T%29&amp;LH_ItemCondition=3000&amp;_sop=15" target="_blank" rel="noopener">Usato</a>
+                  <a class="btn refurb" href="https://www.ebay.com/sch/i.html?_nkw=%28i7-13700%2Ci7-13700T%29&amp;LH_ItemCondition=2500&amp;_sop=15" target="_blank" rel="noopener">Refurb</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cpu"><strong>Intel Core Ultra 5 125H / 135H</strong><small>Meteor Lake · Core Ultra 1ª gen</small></td>
+              <td class="tdp">28–45 W</td>
+              <td class="igpu arc"><span>Intel Arc</span></td>
+              <td class="verdict"><span class="pill good">Sì, meglio di UHD 770</span></td>
+              <td class="note">Mini PC; iGPU più recente, ottima per 4K/AV1.</td>
+              <td class="links">
+                <div class="btnrow">
+                  <a class="btn used" href="https://www.ebay.com/sch/i.html?_nkw=%28%22Core+Ultra+5+125H%22%2C%22Core+Ultra+5+135H%22%29&amp;LH_ItemCondition=3000&amp;_sop=15" target="_blank" rel="noopener">Usato</a>
+                  <a class="btn refurb" href="https://www.ebay.com/sch/i.html?_nkw=%28%22Core+Ultra+5+125H%22%2C%22Core+Ultra+5+135H%22%29&amp;LH_ItemCondition=2500&amp;_sop=15" target="_blank" rel="noopener">Refurb</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cpu"><strong>AMD Ryzen 7 8700G</strong><small>Ryzen 8000G · Zen 4</small></td>
+              <td class="tdp">65 W</td>
+              <td class="igpu radeon"><span>Radeon 780M</span></td>
+              <td class="verdict"><span class="pill info">Sì con Coral + VAAPI/VCN</span></td>
+              <td class="note">Niente OpenVINO, ma con Coral è valida; richiede tuning Linux.</td>
+              <td class="links">
+                <div class="btnrow">
+                  <a class="btn used" href="https://www.ebay.com/sch/i.html?_nkw=AMD+Ryzen+7+8700G&amp;LH_ItemCondition=3000&amp;_sop=15" target="_blank" rel="noopener">Usato</a>
+                  <a class="btn refurb" href="https://www.ebay.com/sch/i.html?_nkw=AMD+Ryzen+7+8700G&amp;LH_ItemCondition=2500&amp;_sop=15" target="_blank" rel="noopener">Refurb</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cpu"><strong>AMD Ryzen 5 8600G</strong><small>Ryzen 8000G · Zen 4</small></td>
+              <td class="tdp">65 W</td>
+              <td class="igpu radeon"><span>Radeon 760M</span></td>
+              <td class="verdict"><span class="pill warn">Possibile, più al limite</span></td>
+              <td class="note">Con Coral; monitorare la decodifica VAAPI.</td>
+              <td class="links">
+                <div class="btnrow">
+                  <a class="btn used" href="https://www.ebay.com/sch/i.html?_nkw=AMD+Ryzen+5+8600G&amp;LH_ItemCondition=3000&amp;_sop=15" target="_blank" rel="noopener">Usato</a>
+                  <a class="btn refurb" href="https://www.ebay.com/sch/i.html?_nkw=AMD+Ryzen+5+8600G&amp;LH_ItemCondition=2500&amp;_sop=15" target="_blank" rel="noopener">Refurb</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span><i class="dot green"></i> Consigliata</span>
+        <span><i class="dot amber"></i> Al limite / richiede tuning</span>
+        <span><i class="dot red"></i> Non adatta (vedi sotto)</span>
+        <span>eBay: <b>Usato</b> = condition 3000 · <b>Refurb</b> = condition 2500</span>
+      </div>
+    </section>
+
+    <section id="perche">
+      <div class="section-head">
+        <h2>Perché conta la iGPU</h2>
+        <p>La Coral USB gestisce il detector; la decodifica dei flussi resta alla CPU/iGPU. Per H.265 10-bit serve una generazione con supporto HEVC Main10.</p>
+      </div>
+      <div class="grid">
+        <div class="card goodcard">
+          <h3>La configurazione ideale</h3>
+          <ul>
+            <li><b>iGPU:</b> Intel UHD 770 o superiore; Intel Arc è ancora meglio.</li>
+            <li><b>Detezione:</b> Coral USB (~2 W) su porta USB 2.0.</li>
+            <li><b>Frigate:</b> usa sottostream 1080p/720p a 5 fps per il detection e copia il main stream 4K per la registrazione.</li>
+            <li><b>Codec:</b> H.265 10-bit hardware decode; tieni aggiornati kernel e driver VAAPI/QSV.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Intel vs AMD con Coral</h3>
+          <ul>
+            <li><b>Intel:</b> Quick Sync/VAAPI + OpenVINO, configurazione più semplice.</li>
+            <li><b>AMD:</b> VAAPI/VCN + Coral; nessun OpenVINO, ma con Coral il detection è coperto. Richiede più tuning Linux.</li>
+            <li><b>8× 4K pieni:</b> più core aiutano motion detection e overhead; la decodifica resta sulla iGPU.</li>
+            <li><b>8× 1080p:</b> anche CPU più piccole bastano; per 4K meglio 14C/20T o 16C/24T.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="evita">
+      <div class="section-head">
+        <h2>Da NON usare per 8× 4K H.265</h2>
+        <p>Queste CPU possono andare bene per 1080p o HA, ma non per 8 flussi 4K H.265 10-bit.</p>
+      </div>
+      <div class="grid">
+        <div class="card avoid">
+          <h3>GPU UHD 730 o inferiore</h3>
+          <ul>
+            <li><b>N100 / N150 / i3-N305</b> — solo 1080p.</li>
+            <li><b>i3-1220P / i5-12450H</b> — 1080p, non 8× 4K.</li>
+            <li><b>i3-12100 / i3-12300T / i5-12400 / i5-12400T</b> — UHD 730: 8× 4K H.265 è troppo.</li>
+            <li><b>i3-12100T / i5-12400T</b> — stessa iGPU UHD 730: no.</li>
+          </ul>
+        </div>
+        <div class="card avoid">
+          <h3>Da ricordare</h3>
+          <ul>
+            <li>La Coral <b>non</b> decodifica H.265: non risolve una iGPU debole.</li>
+            <li>Per 8× 4K H.265 ad alto fps serve più margine: UHD 770 con PL2 alto, Arc o GPU dedicata NVDEC.</li>
+            <li>H.264 è più leggero; se puoi scegliere, usa H.264 per i sottostream di detection.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="fonti">
+      <div class="section-head">
+        <h2>Note e fonti</h2>
+        <p>Pagina statica creata per raccogliere la tabella e i link eBay. I prezzi e gli annunci cambiano in tempo reale.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Link eBay</h3>
+          <p>I link aprono eBay US con filtro <b>Used</b> (3000) o <b>Seller refurbished</b> (2500), ordinati per prezzo + spedizione. Se un link dà pochi risultati, rimuovi il filtro condizione o usa la ricerca singola.</p>
+        </div>
+        <div class="card">
+          <h3>Fonti tecniche</h3>
+          <p><a href="https://www.intel.com/content/www/us/en/products/docs/processors/core.html" target="_blank" rel="noopener">Intel ARK</a> per specifiche CPU/iGPU · <a href="https://docs.frigate.video/frigate/hardware/" target="_blank" rel="noopener">Frigate — Recommended hardware</a> · <a href="https://docs.frigate.video/configuration/hardware_acceleration_video/" target="_blank" rel="noopener">Frigate — Video decoding</a>. Verifica sempre i requisiti più recenti di Frigate.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>CPU per Frigate · 8× 4K H.265 10-bit + Coral USB · pagina statica</span>
+      <span><a href="https://github.com/johnvpr/frigate-h265-cpu-guide" target="_blank" rel="noopener">Sorgente su GitHub</a></span>
+    </footer>
+  </div>
+</body>
+</html>
